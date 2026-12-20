@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Sixteen questions that set the foundations of a new brand.">
+<title>Brand foundations questionnaire</title>
+<style>
+  :root {
+    --black: #0A0A0A; --g90: #1A1A1A; --g70: #4A4A4A; --g50: #7A7A7A;
+    --g30: #AAAAAA; --g10: #E2E2E2; --g05: #F2F2F2; --white: #FFFFFF; --red: #E8000F;
+    --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --mono: "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { font-family: var(--sans); color: var(--black); background: var(--white); font-size: 17px; line-height: 1.5; }
+
+  /* ---------- Screen ---------- */
+  .spine { position: fixed; left: 0; top: 0; bottom: 0; width: 6px; background: var(--red); z-index: 5; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 24px 0 30px; }
+  header.top { border-bottom: 1px solid var(--g10); }
+  header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 22px; padding-bottom: 22px; }
+  .logo { height: 15px; width: auto; display: block; }
+  .label { font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--g50); }
+
+  .intro { padding-top: 56px; padding-bottom: 40px; }
+  h1 { font-size: clamp(38px, 8vw, 62px); font-weight: 700; letter-spacing: -0.035em; line-height: 0.95; }
+  .intro p.lead { margin-top: 22px; font-size: 19px; color: var(--g70); max-width: 34em; }
+  .howto { margin-top: 28px; background: var(--g05); padding: 20px 22px; }
+  .howto .label { display: block; margin-bottom: 10px; }
+  .howto ul { list-style: none; }
+  .howto li { position: relative; padding-left: 18px; margin-top: 6px; color: var(--g70); font-size: 16px; }
+  .howto li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 8px; height: 1px; background: var(--black); }
+
+  .details { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-top: 32px; }
+  .details label { display: block; }
+  .details input { width: 100%; margin-top: 6px; }
+
+  section.block { padding-top: 44px; }
+  .sec-head { display: flex; align-items: baseline; gap: 16px; padding-bottom: 12px; border-bottom: 2px solid var(--black); }
+  .sec-head h2 { font-size: 26px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.1; }
+  .q { padding: 26px 0 4px; }
+  .q + .q { border-top: 1px solid var(--g10); margin-top: 22px; }
+  .q label { display: grid; grid-template-columns: 44px 1fr; align-items: baseline; font-size: 18px; font-weight: 700; line-height: 1.35; letter-spacing: -0.01em; }
+  .q .num { font-family: var(--mono); font-size: 13px; font-weight: 400; color: var(--g50); letter-spacing: 0.06em; }
+  .q .hint { margin: 6px 0 0 44px; font-size: 15px; color: var(--g50); }
+  .q textarea { margin: 12px 0 0 44px; width: calc(100% - 44px); min-height: 124px; resize: vertical; overflow: hidden; }
+
+  input, textarea {
+    font: inherit; font-size: 17px; color: var(--black); background: var(--white);
+    border: 1px solid var(--g30); border-radius: 0; padding: 12px 14px; line-height: 1.5;
+    -webkit-appearance: none; appearance: none;
+  }
+  input:focus, textarea:focus { outline: 2px solid var(--black); outline-offset: -1px; border-color: var(--black); }
+  textarea.filled, input.filled { border-color: var(--black); }
+
+  .finish { margin-top: 56px; background: var(--black); color: var(--white); }
+  .finish .wrap { padding-top: 36px; padding-bottom: 40px; }
+  .finish h2 { font-size: 26px; font-weight: 700; letter-spacing: -0.025em; }
+  .finish p { margin-top: 10px; color: rgba(255,255,255,0.62); font-size: 16px; max-width: 36em; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; align-items: center; }
+  button { font: inherit; font-size: 16px; font-weight: 700; border-radius: 0; padding: 14px 22px; cursor: pointer; border: 1px solid var(--white); }
+  button.primary { background: var(--red); border-color: var(--red); color: var(--white); }
+  button.ghost { background: transparent; color: var(--white); font-weight: 400; }
+  button:focus-visible { outline: 2px solid var(--white); outline-offset: 2px; }
+  .status { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-top: 20px; }
+  footer.foot .wrap { padding-top: 22px; padding-bottom: 30px; }
+
+  .bar { position: sticky; top: 0; z-index: 4; background: var(--white); border-bottom: 1px solid var(--g10); }
+  .bar .wrap { display: flex; justify-content: space-between; align-items: center; padding-top: 9px; padding-bottom: 9px; }
+  .bar .track { flex: 1; height: 2px; background: var(--g10); margin-left: 16px; position: relative; }
+  .bar .fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: var(--black); transition: width .2s; }
+
+  #summary { display: none; }
+
+  @media (max-width: 600px) {
+    body { font-size: 16px; }
+    .wrap { padding: 0 18px 0 24px; }
+    .details { grid-template-columns: 1fr; }
+    .q label { grid-template-columns: 34px 1fr; }
+    .q .hint, .q textarea { margin-left: 0; }
+    .q textarea { width: 100%; }
+    header.top .label { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .bar .fill { transition: none; } }
+
+  /* ---------- Print: the summary only ---------- */
+  @page { size: A4; margin: 15mm 15mm 16mm 17mm; }
+  @media print {
+    #form-view, .spine, .bar { display: none !important; }
+    body { font-size: 10pt; line-height: 1.5; background: #fff; }
+    #summary { display: block; }
+    .p-rule { height: 4pt; background: var(--red); margin-bottom: 6mm;
+              -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .p-top { display: flex; justify-content: space-between; align-items: center; padding-bottom: 5mm; border-bottom: 0.5pt solid var(--g10); }
+    .p-top img { height: 11pt; width: auto; }
+    .p-top span, .p-meta, .p-lab, .p-foot { font-family: var(--mono); font-size: 6.5pt; letter-spacing: 0.12em; text-transform: uppercase; color: var(--g50); }
+    .p-title { font-size: 30pt; font-weight: 700; letter-spacing: -0.035em; line-height: 0.98; margin-top: 11mm; }
+    .p-meta { margin-top: 4mm; }
+    .p-sec { margin-top: 9mm; }
+    .p-sec h2 { font-size: 14pt; font-weight: 700; letter-spacing: -0.025em; padding-bottom: 2mm; border-bottom: 1.5pt solid var(--black); break-after: avoid; }
+    .p-item { padding: 3.5mm 0; border-bottom: 0.5pt solid var(--g10); break-inside: avoid; }
+    .p-lab { display: block; margin-bottom: 1.2mm; }
+    .p-ans { font-size: 10pt; color: var(--g90); white-space: pre-wrap; overflow-wrap: anywhere; }
+    .p-foot { margin-top: 9mm; }
+  }
+</style>
+</head>
+<body>
+
+<div class="spine"></div>
+
+<div id="form-view">
+  <header class="top">
+    <div class="wrap">
+      <img class="logo" src="logo.png" alt="The Brand Company">
+      <span class="label">Brand foundations</span>
+    </div>
+  </header>
+
+  <div class="bar" aria-hidden="true">
+    <div class="wrap">
+      <span class="label" id="count">0 of 16 answered</span>
+      <div class="track"><div class="fill" id="fill"></div></div>
+    </div>
+  </div>
+
+  <main>
+    <div class="wrap intro">
+      <h1>Brand foundations questionnaire</h1>
+      <p class="lead">Sixteen questions that cover the decisions a new brand needs to make first: why it exists, who it is for, what it promises, how it is different, and what that means for its name, price and look.</p>
+
+      <div class="howto">
+        <span class="label">How to answer</span>
+        <ul>
+          <li>Write the way you'd explain it to a friend. Two to five sentences per question is enough.</li>
+          <li>Answer for the brand as you want it to be, not only as it is today.</li>
+          <li>If you don't know yet, say so. The gaps are useful too.</li>
+          <li>Be specific. "Quality" and "great service" could describe any brand. Examples and real people are better than adjectives.</li>
+          <li>It should take 45 to 60 minutes. Your answers are saved in this browser as you type, so you can stop and come back on the same device.</li>
+        </ul>
+      </div>
+
+      <div class="details">
+        <label><span class="label">Your name</span><input type="text" id="m-name" data-key="name" autocomplete="name"></label>
+        <label><span class="label">Brand or working name</span><input type="text" id="m-brand" data-key="brand" autocomplete="off"></label>
+        <label><span class="label">Date</span><input type="text" id="m-date" data-key="date" autocomplete="off"></label>
+      </div>
+    </div>
+
+    <div class="wrap" id="questions"></div>
+  </main>
+
+  <div class="finish">
+    <div class="wrap">
+      <h2>Your brand strategy summary</h2>
+      <p>When you're done, save your answers as a PDF summary. In the print window, choose "Save as PDF". Anything you left blank is left off the summary.</p>
+      <div class="actions">
+        <button type="button" class="primary" id="btn-pdf">Save summary as PDF</button>
+        <button type="button" class="ghost" id="btn-clear">Clear all answers</button>
+      </div>
+      <div class="status" id="status">Nothing is sent anywhere. Your answers stay on this device.</div>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <div class="wrap"><span class="label">The Brand Company</span></div>
+  </footer>
+</div>
+
+<!-- Print-only summary, built from the answers -->
+<div id="summary">
+  <div class="p-rule"></div>
+  <div class="p-top">
+    <img src="logo.png" alt="The Brand Company">
+    <span>Brand foundations</span>
+  </div>
+  <div class="p-title" id="p-title">Brand strategy summary</div>
+  <div class="p-meta" id="p-meta"></div>
+  <div id="p-body"></div>
+  <div class="p-foot">Written by the founder, in their own words. A starting point for the brand strategy.</div>
+</div>
+
+<script>
+(function () {
+  var KEY = 'tbc-brand-foundations-v1';
+
+  var SECTIONS = [
+    { title: 'Why the brand exists', qs: [
+      { id: 'q1',  s: 'The business', q: 'In one or two sentences, what are you selling and who is it for?' },
+      { id: 'q2',  s: 'Why it started', q: 'Why are you starting this brand?', h: 'What did you see or experience that made you think it should exist?' },
+      { id: 'q3',  s: 'Purpose', q: 'Beyond making money, what do you want the brand to change or improve for the people it serves?' },
+      { id: 'q4',  s: 'Values', q: 'Which three or four values will guide how you run the business?', h: 'For each one, give one thing you would do, or refuse to do, because of it.' }
+    ]},
+    { title: 'Your core customer', qs: [
+      { id: 'q5',  s: 'Core customer', q: 'Describe your core customer as one real person.', h: 'How old are they, how do they live, what do they care about, and what do they buy today?' },
+      { id: 'q6',  s: 'The need', q: 'What problem, need or desire brings them to you?', h: "What are they doing about it today, and what's wrong with that?" }
+    ]},
+    { title: 'What you offer and promise', qs: [
+      { id: 'q7',  s: 'Benefits', q: 'What does the customer get from you?', h: 'List the practical benefits, then how you want them to feel.' },
+      { id: 'q8',  s: 'Brand promise', q: 'What is the one thing a customer can count on from you every time?', h: 'Why should they believe it?' }
+    ]},
+    { title: 'How you are positioned', qs: [
+      { id: 'q9',  s: 'Alternatives', q: 'Who else could your customer choose instead of you?', h: 'Name three to five alternatives. Doing nothing counts as one.' },
+      { id: 'q10', s: 'Difference', q: 'What makes you different from those alternatives, in a way your customer cares about?' },
+      { id: 'q11', s: 'Positioning statement', q: 'Complete this sentence.', h: 'For [core customer] who [need], [brand] is the [category] that [main difference], because [reason to believe].' }
+    ]},
+    { title: 'Character and ambition', qs: [
+      { id: 'q12', s: 'Personality', q: 'If the brand were a person, how would it speak and behave?', h: 'Give three words it is, and three it is not.' },
+      { id: 'q13', s: 'Ambition', q: 'Three years from now, what does success look like?', h: "What do you want customers to say about the brand when you're not in the room?" }
+    ]},
+    { title: 'Name, price and look', qs: [
+      { id: 'q14', s: 'Name', q: 'Do you have a name, or a shortlist?', h: 'What do you want the name to say about the brand, and where does it need to work (languages, markets, online)?' },
+      { id: 'q15', s: 'Price', q: 'Where will you sit on price compared with the alternatives you named in question 9: below, in line or above?', h: 'Why is that the right place for your customer?' },
+      { id: 'q16', s: 'Look and feel', q: 'How should the brand look and feel?', h: 'Name two or three brands, in any category, whose look you admire, and say what you like about each. Is there anything you want to avoid?' }
+    ]}
+  ];
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  // Storage can be unavailable (private mode); fall back to memory.
+  var mem = {};
+  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return mem; } }
+  function save(d) { mem = d; try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {} }
+  var data = load();
+
+  // Build the questions
+  var host = document.getElementById('questions');
+  var n = 0, total = 0;
+  SECTIONS.forEach(function (sec, i) {
+    var block = el('section', 'block');
+    var head = el('div', 'sec-head');
+    head.appendChild(el('span', 'label', '0' + (i + 1)));
+    head.appendChild(el('h2', null, sec.title));
+    block.appendChild(head);
+    sec.qs.forEach(function (q) {
+      n++; total++;
+      var wrap = el('div', 'q');
+      var lab = el('label');
+      lab.setAttribute('for', q.id);
+      lab.appendChild(el('span', 'num', (n < 10 ? '0' : '') + n));
+      lab.appendChild(el('span', null, q.q));
+      wrap.appendChild(lab);
+      if (q.h) { var h = el('p', 'hint', q.h); h.id = q.id + '-h'; wrap.appendChild(h); }
+      var ta = el('textarea');
+      ta.id = q.id; ta.setAttribute('data-key', q.id); ta.rows = 4;
+      if (q.h) ta.setAttribute('aria-describedby', q.id + '-h');
+      wrap.appendChild(ta);
+      block.appendChild(wrap);
+    });
+    host.appendChild(block);
+  });
+
+  var fields = Array.prototype.slice.call(document.querySelectorAll('[data-key]'));
+  var areas = fields.filter(function (f) { return f.tagName === 'TEXTAREA'; });
+
+  function grow(t) { t.style.height = 'auto'; t.style.height = (t.scrollHeight + 2) + 'px'; }
+  function refresh() {
+    var done = 0;
+    fields.forEach(function (f) { f.classList.toggle('filled', f.value.trim() !== ''); });
+    areas.forEach(function (t) { if (t.value.trim()) done++; });
+    document.getElementById('count').textContent = done + ' of ' + total + ' answered';
+    document.getElementById('fill').style.width = (done / total * 100) + '%';
+  }
+
+  fields.forEach(function (f) {
+    var k = f.getAttribute('data-key');
+    if (data[k]) f.value = data[k];
+    f.addEventListener('input', function () {
+      data[k] = f.value; save(data);
+      if (f.tagName === 'TEXTAREA') grow(f);
+      refresh();
+    });
+  });
+
+  if (!data.date) {
+    var d = new Date();
+    var months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    document.getElementById('m-date').value = d.getDate() + ' ' + months[d.getMonth()] + ' ' + d.getFullYear();
+  }
+  areas.forEach(grow);
+  window.addEventListener('resize', function () { areas.forEach(grow); });
+  refresh();
+
+  // Build the print summary from the current answers
+  function buildSummary() {
+    var v = function (id) { return (document.getElementById(id).value || '').trim(); };
+    var name = v('m-name'), brand = v('m-brand'), date = v('m-date');
+    document.getElementById('p-title').textContent = brand ? brand + ': brand strategy summary' : 'Brand strategy summary';
+    document.getElementById('p-meta').textContent = [name, date].filter(Boolean).join('  ·  ');
+    var body = document.getElementById('p-body');
+    body.textContent = '';
+    SECTIONS.forEach(function (sec) {
+      var items = sec.qs.filter(function (q) { return v(q.id); });
+      if (!items.length) return;
+      var s = el('div', 'p-sec');
+      s.appendChild(el('h2', null, sec.title));
+      items.forEach(function (q) {
+        var it = el('div', 'p-item');
+        it.appendChild(el('span', 'p-lab', q.s));
+        it.appendChild(el('div', 'p-ans', v(q.id)));
+        s.appendChild(it);
+      });
+      body.appendChild(s);
+    });
+    document.title = (brand || 'Brand') + ' strategy summary';
+  }
+  window.addEventListener('beforeprint', buildSummary);
+  window.addEventListener('afterprint', function () { document.title = 'Brand foundations questionnaire'; });
+
+  var status = document.getElementById('status');
+  document.getElementById('btn-pdf').addEventListener('click', function () {
+    var any = areas.some(function (t) { return t.value.trim(); });
+    if (!any) { status.textContent = 'Answer at least one question first.'; return; }
+    buildSummary();
+    window.print();
+  });
+
+  // Two-step clear, no browser dialog
+  var clearBtn = document.getElementById('btn-clear'), armed = null;
+  clearBtn.addEventListener('click', function () {
+    if (!armed) {
+      clearBtn.textContent = 'Click again to clear everything';
+      armed = setTimeout(function () { clearBtn.textContent = 'Clear all answers'; armed = null; }, 4000);
+      return;
+    }
+    clearTimeout(armed); armed = null;
+    clearBtn.textContent = 'Clear all answers';
+    fields.forEach(function (f) { if (f.id !== 'm-date') f.value = ''; });
+    data = {}; save(data);
+    areas.forEach(grow); refresh();
+    status.textContent = 'Cleared.';
+  });
+})();
+</script>
+</body>
+</html>
